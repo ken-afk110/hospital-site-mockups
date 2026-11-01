@@ -394,3 +394,20 @@ footer .f-col li.fsub a{font-size:12.5px;opacity:.68}
   .hd-tel{display:none}
   .navtop{padding:10px 8px;font-size:12.5px;letter-spacing:.03em}
 }
+
+/* ===== ヒーロー：長文メッセージに対応（先方ご指示③・2026-11-01）=====
+   見出しは1行、その下に同善病院さまと同じ4段落のメッセージを置くため、
+   高さを内容にあわせて伸びる形に変更する。 */
+.hero{height:auto;min-height:min(84vh,660px);display:flex;align-items:center}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-txt{position:relative;inset:auto;display:block;width:100%;padding:76px 0;z-index:3}
+.hero-txt h1{font-size:clamp(19px,2.9vw,30px);letter-spacing:.1em;margin-bottom:28px;white-space:nowrap}
+.hero-txt p{max-width:640px;font-size:14px;line-height:1.95;margin:0 0 15px}
+.hero-txt p:last-of-type{margin-bottom:32px}
+@media(max-width:760px){
+  .hero-txt h1{white-space:normal;letter-spacing:.05em;line-height:1.9}
+  .hero-txt{padding:56px 0}
+}
+
+/* ===== 理念：2文をそれぞれ1行で（先方ご指示④）===== */
+.philo .narrow{max-width:960px}
