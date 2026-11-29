@@ -443,3 +443,172 @@ footer .f-col li.fsub a{font-size:12.5px;opacity:.68}
 @media(max-width:860px){.timeblocks{grid-template-columns:1fr;gap:14px}}
 .points.g2{grid-template-columns:repeat(2,1fr)}
 @media(max-width:860px){.points.g2{grid-template-columns:1fr}}
+
+/* ======================================================================
+   2026-11-29  同善病院さまのUI構造に合わせたページ部品（接頭辞 dz-）
+   レイアウト・部品の組み方は同善病院さまのページ構成に準拠。
+   配色は本多病院のパレット（--orange #E87818 ほか）を使用。
+   ====================================================================== */
+
+/* --- 背景（和紙風の淡いクリーム） --- */
+.dz-sec{background:#FDFBF7;padding:72px 0}
+.dz-sec.alt{background:#F7F3EB}
+.dz-sec > .wrap{max-width:1100px}
+
+/* --- 子ページのピル型ナビ --- */
+.dz-nav{background:#FDFBF7;padding:26px 0 24px}
+.dz-nav ul{display:flex;flex-wrap:wrap;gap:11px 12px;justify-content:center;
+  margin:0 auto;padding:0;list-style:none;max-width:1060px}
+.dz-nav a,.dz-nav span.off{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:9px 22px 9px 15px;font-size:13px;letter-spacing:.05em;
+  color:var(--ink);text-decoration:none;transition:.25s;line-height:1.6}
+.dz-nav a::before,.dz-nav span.off::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);flex:none}
+.dz-nav a:hover{border-color:var(--orange);color:var(--orange)}
+.dz-nav a.cur{background:var(--orange);border-color:var(--orange);color:#fff}
+.dz-nav a.cur::before{background:#fff}
+.dz-nav span.off{color:var(--muted);background:#F4F2ED}
+.dz-nav span.off::before{background:#CFCBC3}
+
+/* --- キービジュアル（左に大判写真／右下に重なるタイトル） --- */
+.dz-mv{position:relative;background:#FDFBF7;padding-bottom:70px}
+.dz-mv .ph{width:69%;margin-left:min(8.3vw,118px);aspect-ratio:16/9;overflow:hidden;background:#EDEAE4}
+.dz-mv .ph img{width:100%;height:100%;object-fit:cover}
+.dz-mv .ph .nophoto{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#F2EFE9,#E4E0D8);color:#A39D92;font-family:var(--en);
+  font-size:11px;letter-spacing:.22em}
+.dz-mv .box{position:absolute;right:max(2.8vw,38px);bottom:70px;width:440px;max-width:48vw;
+  background:rgba(253,251,247,.95);padding:34px 36px 30px}
+.dz-mv h1{font-size:clamp(21px,2.6vw,30px);font-weight:700;color:var(--ink);letter-spacing:.08em;
+  line-height:1.65;margin:0 0 12px}
+.dz-mv .kind{font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin:0 0 16px}
+.dz-mv .box p.lead{font-size:13.5px;line-height:1.95;color:var(--gray);margin:0}
+
+/* --- 見出し（下線マーカー） --- */
+.dz-h2{font-size:clamp(19px,2.3vw,26px);font-weight:700;color:var(--ink);letter-spacing:.06em;
+  line-height:1.6;text-align:center;margin:0 auto 38px;display:table;padding-bottom:4px;
+  background:linear-gradient(var(--marker),var(--marker)) no-repeat 0 calc(100% - 2px)/100% 9px}
+:root{--marker:#F8CC96}
+.dz-h2.left{text-align:left;margin-left:0}
+.dz-h2 small{display:block;font-size:.72em;letter-spacing:.1em;color:var(--muted);font-weight:500;margin-bottom:4px}
+
+/* --- 左テキスト＋右写真 --- */
+.dz-split{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:center}
+.dz-split h2{font-size:clamp(18px,2.2vw,25px);font-weight:700;color:var(--ink);letter-spacing:.07em;
+  line-height:1.85;margin:0 0 24px}
+.dz-split p{font-size:14.5px;line-height:2.05;margin:0 0 16px}
+.dz-split .ph{aspect-ratio:4/3;overflow:hidden;background:#EDEAE4}
+.dz-split .ph img{width:100%;height:100%;object-fit:cover}
+.dz-split .nophoto{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#F2EFE9,#E4E0D8);color:#A39D92;font-family:var(--en);font-size:11px;letter-spacing:.22em}
+
+/* --- POINT カード --- */
+.dz-points{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:56px 0 0}
+.dz-point{text-align:center}
+.dz-point .lab{font-family:var(--en);font-size:11px;letter-spacing:.3em;color:var(--muted);display:block;margin-bottom:9px}
+.dz-point .num{width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--en);font-size:17px;
+  margin:0 auto -22px;position:relative;z-index:2}
+.dz-point .bx{border:1px solid var(--orange);border-radius:16px;background:#fff;padding:44px 20px 28px;
+  font-size:14.5px;line-height:1.95;color:var(--ink);height:100%}
+
+/* --- 白い角丸カード --- */
+.dz-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:44px 48px;max-width:1000px;margin:0 auto}
+.dz-card + .dz-card{margin-top:24px}
+.dz-chk{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--ink);
+  font-weight:500;margin:0 0 12px;line-height:1.9;letter-spacing:.05em}
+.dz-chk + .dz-chk{margin-top:28px}
+.dz-chk::before{content:"✓";flex:none;width:19px;height:19px;margin-top:6px;border:1.5px solid var(--orange);
+  border-radius:3px;color:var(--orange);font-size:12px;line-height:16px;text-align:center;font-weight:700}
+.dz-card .note{font-size:12.5px;color:var(--muted);line-height:1.9;margin:8px 0 0 31px}
+.dz-list{list-style:none;margin:14px 0 0;padding:0 0 0 31px}
+.dz-list li{position:relative;padding:7px 0 7px 21px;font-size:14.5px;line-height:1.95;color:var(--gray)}
+.dz-list li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.dz-list.cols{columns:2;column-gap:40px;padding-left:31px}
+.dz-list.cols li{break-inside:avoid}
+.dz-price{list-style:none;margin:14px 0 0;padding:0 0 0 31px}
+.dz-price li{position:relative;display:flex;justify-content:space-between;gap:18px;align-items:baseline;
+  padding:9px 0 9px 21px;font-size:14.5px;line-height:1.9;color:var(--gray);border-bottom:1px solid var(--line)}
+.dz-price li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.dz-price .v{flex:none;color:var(--ink)}
+
+/* --- ラベル＋説明の横並び（初診の方／再診の方 など） --- */
+.dz-rows{max-width:1000px;margin:36px auto 0}
+.dz-rows > div{display:grid;grid-template-columns:210px 1fr;margin-bottom:16px;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.dz-rows dt{background:var(--orange-soft);padding:26px 18px;text-align:center;font-size:14.5px;
+  color:var(--ink);display:flex;align-items:center;justify-content:center;letter-spacing:.06em}
+.dz-rows dd{margin:0;padding:26px 30px;font-size:14.5px;line-height:1.95}
+.dz-rows dl{margin:0}
+
+/* --- 中央寄せの本文＋電話 --- */
+.dz-center{text-align:center;max-width:800px;margin:0 auto}
+.dz-center p{font-size:14.5px;line-height:2.05;margin:0 0 14px}
+.dz-tel{margin:34px 0 0}
+.dz-tel .cap{font-size:12.5px;color:var(--muted);letter-spacing:.1em;display:block;margin-bottom:6px}
+.dz-tel a{font-family:var(--en);font-size:30px;font-weight:600;color:var(--orange);text-decoration:none;letter-spacing:.02em}
+
+/* --- 新着情報リスト --- */
+.dz-news{list-style:none;margin:0;padding:0}
+.dz-news li{margin-bottom:12px}
+.dz-news a{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:17px 20px;text-decoration:none;transition:.25s}
+.dz-news a:hover{border-color:var(--orange)}
+.dz-news .tag{flex:none;font-size:11px;border:1px solid var(--line);border-radius:999px;
+  padding:4px 12px;color:var(--muted);letter-spacing:.06em}
+.dz-news .tx{flex:1;min-width:0;font-size:13.5px;color:var(--ink);line-height:1.8}
+.dz-news .dt{display:block;font-family:var(--en);font-size:11.5px;color:var(--muted);margin-top:3px}
+.dz-news .ar{flex:none;color:var(--muted);font-size:14px}
+
+/* --- 2カラム（新着情報／診療時間） --- */
+.dz-two{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:start}
+.dz-hours{margin:0}
+.dz-hours > div{display:grid;grid-template-columns:110px 1fr;gap:0;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.dz-hours dt{color:var(--muted);letter-spacing:.08em}
+.dz-hours dd{margin:0;color:var(--ink)}
+
+/* --- ページ上部へ --- */
+.dz-top{text-align:center;padding:52px 0 30px;background:#F7F3EB}
+.dz-top a{display:inline-flex;flex-direction:column;align-items:center;gap:9px;
+  text-decoration:none;color:var(--muted);font-size:11.5px;letter-spacing:.14em;font-family:var(--en)}
+.dz-top .c{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:15px;transition:.25s}
+.dz-top a:hover .c{border-color:var(--orange)}
+
+/* --- 下部固定バー --- */
+.dz-bar-sp{height:62px}
+.dz-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--orange);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:34px;padding:13px 22px;
+  font-size:13px;letter-spacing:.06em}
+.dz-bar .lb{opacity:.95}
+.dz-bar a{color:#fff;text-decoration:none;font-family:var(--en);font-size:20px;font-weight:600;
+  display:inline-flex;align-items:center;gap:10px;letter-spacing:.02em}
+
+/* --- レスポンシブ --- */
+@media(max-width:980px){
+  .dz-mv .ph{width:100%;margin-left:0}
+  .dz-mv .box{position:static;width:auto;max-width:none;margin:-40px 20px 0;padding:28px 24px}
+  .dz-mv{padding-bottom:46px}
+  .dz-split{grid-template-columns:1fr;gap:32px}
+  .dz-split .ph{order:-1}
+  .dz-points{grid-template-columns:1fr;gap:34px}
+  .dz-two{grid-template-columns:1fr;gap:44px}
+  .dz-card{padding:30px 22px;border-radius:14px}
+  .dz-list.cols{columns:1}
+  .dz-rows > div{grid-template-columns:1fr}
+  .dz-rows dt{padding:15px 18px}
+  .dz-rows dd{padding:20px 22px}
+  .dz-sec{padding:52px 0}
+  .dz-bar{gap:16px;flex-direction:column;padding:10px 16px;font-size:12px}
+  .dz-bar a{font-size:18px}
+  .dz-bar-sp{height:88px}
+  .dz-tel a{font-size:25px}
+}
+
+/* --- 診察スケジュール表（同善の罫線つきグリッド） --- */
+.dz-sec table.sched{border:1px solid var(--line);font-size:13.5px}
+.dz-sec table.sched th,.dz-sec table.sched td{border:1px solid var(--line);padding:15px 8px}
+.dz-sec table.sched thead th{background:var(--orange-soft);color:var(--ink);font-family:var(--maru);
+  font-size:13.5px;letter-spacing:.1em;font-weight:500;border-bottom:1px solid var(--line)}
+.dz-sec table.sched thead th:first-child{text-align:center;font-size:12.5px;color:var(--gray)}
+.dz-sec table.sched tbody th{background:var(--orange-soft);text-align:center;padding-left:8px;line-height:1.7}
+.dz-sec table.sched td{font-size:16px}
